@@ -28,10 +28,11 @@ public class LaserRenderer implements BlockEntityRenderer<LaserProjectorBlockEnt
         if (level == null || !laser.running()) {
             return;
         }
-        Vec3 origin = origin(laser);
-        Vec3 start = Vec3.atLowerCornerOf(laser.getBlockPos()).add(origin);
+        Vec3 corner = Vec3.atLowerCornerOf(laser.getBlockPos());
         for (int i = 0; i < laser.beams(); i++) {
-            Vec3 end = start.add(direction(laser, i, time(level, 0F)).scale(laser.range()));
+            Vec3 dir = direction(laser, i, time(level, 0F));
+            Vec3 start = corner.add(origin(laser, dir));
+            Vec3 end = start.add(dir.scale(laser.range()));
             HitResult hit = level.clip(new ClipContext(start, end, ClipContext.Block.VISUAL,
                     ClipContext.Fluid.NONE, CollisionContext.empty()));
             laser.beamLengths[i] = (float) hit.getLocation().distanceTo(start);
