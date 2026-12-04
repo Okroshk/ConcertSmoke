@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Installs a clean NeoForge server, adds the built jar and exercises the block.
+# Installs a clean Forge server, adds the built jar and exercises the block.
 set -euo pipefail
-NEO=21.4.161
+FORGE=1.16.5-36.2.34
 ROOT=$PWD
 mkdir -p server/mods && cd server
-curl -fsSL -o installer.jar "https://maven.neoforged.net/releases/net/neoforged/neoforge/$NEO/neoforge-$NEO-installer.jar"
+curl -fsSL -o installer.jar "https://maven.minecraftforge.net/net/minecraftforge/forge/$FORGE/forge-$FORGE-installer.jar"
 java -jar installer.jar --installServer > installer.log 2>&1
-cp "$ROOT/build/libs/ConcertSmoke-1.1.1.jar" mods/
+cp "$ROOT/build/libs/ConcertSmoke-forge-1.16.5-1.1.1.jar" mods/
 echo "eula=true" > eula.txt
-printf 'online-mode=false\nlevel-type=minecraft\\:flat\npause-when-empty-seconds=-1\n' > server.properties
+printf 'online-mode=false\nlevel-type=flat\n' > server.properties
 : > commands
-tail -f commands | bash run.sh nogui > "$ROOT/server.log" 2>&1 &
+tail -f commands | java -Xmx2G -jar "forge-$FORGE.jar" nogui > "$ROOT/server.log" 2>&1 &
 wait_for() { for _ in $(seq 1 300); do grep -qE "$1" "$ROOT/server.log" && return 0; sleep 1; done; echo "TIMEOUT: $1"; return 1; }
 run() { echo "$1" >> commands; sleep "${2:-2}"; }
 wait_for 'Done \('

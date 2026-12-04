@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[1,)"
+loaderVersion="[36,)"
 license="All Rights Reserved"
 
 [[mods]]
@@ -7,19 +7,19 @@ modId="concertsmoke"
 version="1.1.1"
 displayName="ConcertSmoke"
 description='''
-Concert smoke machines: floor fog, smoke cannons and stage clouds, plus laser projectors.
+Concert smoke machines and laser projectors.
 '''
 
 [[dependencies.concertsmoke]]
-modId="neoforge"
-type="required"
-versionRange="[21.4,21.5)"
+modId="forge"
+mandatory=true
+versionRange="[36,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.concertsmoke]]
 modId="minecraft"
-type="required"
-versionRange="[1.21.4]"
+mandatory=true
+versionRange="[1.16.5]"
 ordering="NONE"
 side="BOTH"
