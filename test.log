@@ -1,0 +1,5 @@
+running states: 0b 1b 0b 1b 0b 
+[16:38:44] [Server thread/INFO] [minecraft/DedicatedServer]: Dropped 1 [Laser Projector] from loot table concertsmoke:blocks/laser_projector
+[16:38:22] [Server thread/INFO] [minecraft/DedicatedServer]: Dropped 1 [Smoke Machine] from loot table concertsmoke:blocks/smoke_machine
+[16:38:44] [Server thread/INFO] [minecraft/DedicatedServer]: Dropped 1 [Laser Projector] from loot table concertsmoke:blocks/laser_projector
+SERVER TEST PASSED
