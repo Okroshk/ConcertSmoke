@@ -1,5 +1,6 @@
 package fun.cookieworld.concertdisplay.block;
 
+import fun.cookieworld.concertdisplay.client.ClientDisplayOpener;
 import fun.cookieworld.concertdisplay.registry.ModTileEntities;
 import fun.cookieworld.concertdisplay.tile.DisplayTileEntity;
 import net.minecraft.block.Block;
@@ -11,6 +12,8 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.BlockRayTraceResult;
 import net.minecraft.world.World;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import javax.annotation.Nullable;
 
 public class DisplayBlock extends Block {
@@ -18,9 +21,13 @@ public class DisplayBlock extends Block {
     @Override public boolean hasTileEntity(BlockState state) { return true; }
     @Nullable @Override public TileEntity createTileEntity(BlockState state, net.minecraft.world.IBlockReader world) { return ModTileEntities.DISPLAY.get().create(); }
     @Override public ActionResultType onBlockActivated(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockRayTraceResult hit) {
-        if (!world.isRemote && world.getTileEntity(pos) instanceof DisplayTileEntity) {
-            DisplayTileEntity tile = (DisplayTileEntity) world.getTileEntity(pos);
-            player.sendMessage(new net.minecraft.util.text.StringTextComponent("Откройте редактирование дисплея через предмет настройки в следующем обновлении."), player.getUniqueID());
+        if (hand != Hand.MAIN_HAND) return ActionResultType.SUCCESS;
+        if (world.isRemote) {
+            TileEntity raw = world.getTileEntity(pos);
+            if (raw instanceof DisplayTileEntity) {
+                DisplayTileEntity tile = (DisplayTileEntity) raw;
+                DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> () -> ClientDisplayOpener.open(pos, tile.getDisplayText()));
+            }
         }
         return ActionResultType.SUCCESS;
     }
