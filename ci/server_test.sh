@@ -6,7 +6,7 @@ ROOT=$PWD
 mkdir -p server/mods && cd server
 curl -fsSL -o installer.jar "https://maven.neoforged.net/releases/net/neoforged/neoforge/$NEO/neoforge-$NEO-installer.jar"
 java -jar installer.jar --installServer > installer.log 2>&1
-cp "$ROOT/build/libs/ConcertSmoke-1.1.1.jar" mods/
+cp "$ROOT/build/libs/ConcertSmoke-1.2.0.jar" mods/
 echo "eula=true" > eula.txt
 printf 'online-mode=false\nlevel-type=minecraft\\:flat\npause-when-empty-seconds=-1\n' > server.properties
 : > commands

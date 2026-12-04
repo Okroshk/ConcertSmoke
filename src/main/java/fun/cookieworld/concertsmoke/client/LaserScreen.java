@@ -24,7 +24,8 @@ public class LaserScreen extends AbstractContainerScreen<LaserMenu> {
     private int beams = 7;
     private int range = 24;
     private int speed = 35;
-    private boolean aimUp = true;
+    private int aim = 0;
+    private int thickness = 3;
     private boolean loaded = false;
     private boolean dirty = false;
 
@@ -43,7 +44,8 @@ public class LaserScreen extends AbstractContainerScreen<LaserMenu> {
             beams = laser.beams();
             range = laser.range();
             speed = laser.speed();
-            aimUp = laser.aimUp();
+            aim = laser.aim();
+            thickness = laser.thickness();
             loaded = true;
         }
         int x = leftPos + 10;
@@ -58,25 +60,27 @@ public class LaserScreen extends AbstractContainerScreen<LaserMenu> {
         }
         updateModeButtons();
 
-        addSlider(44, 1, LaserProjectorBlockEntity.MAX_BEAMS, beams, v -> beams = v,
+        addSlider(42, 1, LaserProjectorBlockEntity.MAX_BEAMS, beams, v -> beams = v,
                 v -> Component.translatable("gui.concertsmoke.laser.beams", v));
-        addSlider(68, LaserProjectorBlockEntity.MIN_RANGE, LaserProjectorBlockEntity.MAX_RANGE, range, v -> range = v,
+        addSlider(64, LaserProjectorBlockEntity.MIN_RANGE, LaserProjectorBlockEntity.MAX_RANGE, range, v -> range = v,
                 v -> Component.translatable("gui.concertsmoke.laser.range", v));
-        addSlider(92, 0, 100, speed, v -> speed = v,
+        addSlider(86, 0, 100, speed, v -> speed = v,
                 v -> Component.translatable("gui.concertsmoke.laser.speed", v));
 
+        addSlider(108, 1, LaserProjectorBlockEntity.MAX_THICKNESS, thickness, v -> thickness = v,
+                v -> Component.translatable("gui.concertsmoke.laser.thickness", v));
         addRenderableWidget(Button.builder(aimLabel(), button -> {
-            aimUp = !aimUp;
+            aim = (aim + 1) % (LaserProjectorBlockEntity.AIM_ALL + 1);
             dirty = true;
             button.setMessage(aimLabel());
-        }).bounds(x, topPos + 116, 200, 20).build());
+        }).bounds(x, topPos + 130, 200, 20).build());
 
         for (int i = 0; i < PRESETS.length; i++) {
             int preset = PRESETS[i];
             addRenderableWidget(Button.builder(Component.literal("\u25A0").withColor(preset), button -> {
                 color = preset;
                 dirty = true;
-            }).bounds(x + i * 25, topPos + 146, 24, 20).build());
+            }).bounds(x + i * 25, topPos + 154, 24, 20).build());
         }
 
         addRenderableWidget(Button.builder(Component.translatable("gui.concertsmoke.start"),
@@ -86,7 +90,7 @@ public class LaserScreen extends AbstractContainerScreen<LaserMenu> {
     }
 
     private Component aimLabel() {
-        return Component.translatable(aimUp ? "gui.concertsmoke.laser.aim.up" : "gui.concertsmoke.laser.aim.front");
+        return Component.translatable("gui.concertsmoke.laser.aim." + aim);
     }
 
     private void updateModeButtons() {
@@ -117,7 +121,7 @@ public class LaserScreen extends AbstractContainerScreen<LaserMenu> {
 
     private void send(int action) {
         PacketDistributor.sendToServer(new LaserSettingsPayload(menu.pos(), mode.ordinal(), color, beams, range,
-                speed, aimUp, action));
+                speed, aim, thickness, action));
         dirty = false;
     }
 
@@ -155,7 +159,7 @@ public class LaserScreen extends AbstractContainerScreen<LaserMenu> {
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.fill(leftPos - 1, topPos - 1, leftPos + imageWidth + 1, topPos + imageHeight + 1, 0xFF6A6A80);
         graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xF0181820);
-        graphics.fill(leftPos + 10, topPos + 172, leftPos + 210, topPos + 179, 0xFF000000 | color);
+        graphics.fill(leftPos + 10, topPos + 177, leftPos + 210, topPos + 184, 0xFF000000 | color);
     }
 
     @Override

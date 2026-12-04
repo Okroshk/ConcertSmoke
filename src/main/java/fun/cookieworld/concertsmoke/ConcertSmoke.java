@@ -84,7 +84,7 @@ public class ConcertSmoke {
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("2");
+        PayloadRegistrar registrar = event.registrar("3");
         registrar.playToServer(SettingsPayload.TYPE, SettingsPayload.STREAM_CODEC, SettingsPayload::handle);
         registrar.playToServer(LaserSettingsPayload.TYPE, LaserSettingsPayload.STREAM_CODEC, LaserSettingsPayload::handle);
     }

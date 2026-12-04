@@ -17,6 +17,10 @@ public class LaserProjectorBlockEntity extends BlockEntity implements RedstoneCo
     public static final int MAX_BEAMS = 16;
     public static final int MIN_RANGE = 4;
     public static final int MAX_RANGE = 48;
+    public static final int AIM_UP = 0;
+    public static final int AIM_FRONT = 1;
+    public static final int AIM_ALL = 6;
+    public static final int MAX_THICKNESS = 10;
     public static Consumer<LaserProjectorBlockEntity> clientTicker = laser -> {};
 
     private LaserMode mode = LaserMode.FAN;
@@ -24,7 +28,8 @@ public class LaserProjectorBlockEntity extends BlockEntity implements RedstoneCo
     private int beams = 7;
     private int range = 24;
     private int speed = 35;
-    private boolean aimUp = true;
+    private int aim = AIM_UP;
+    private int thickness = 3;
     private boolean running = false;
     private boolean powered = false;
     /** Client-side cache of beam lengths after hitting walls, not saved. */
@@ -40,16 +45,18 @@ public class LaserProjectorBlockEntity extends BlockEntity implements RedstoneCo
     public int beams() { return beams; }
     public int range() { return range; }
     public int speed() { return speed; }
-    public boolean aimUp() { return aimUp; }
+    public int aim() { return aim; }
+    public int thickness() { return thickness; }
     public boolean running() { return running; }
 
-    public void apply(LaserMode newMode, int newColor, int newBeams, int newRange, int newSpeed, boolean newAimUp) {
+    public void apply(LaserMode newMode, int newColor, int newBeams, int newRange, int newSpeed, int newAim, int newThickness) {
         mode = newMode;
         color = newColor & 0xFFFFFF;
         beams = Mth.clamp(newBeams, 1, MAX_BEAMS);
         range = Mth.clamp(newRange, MIN_RANGE, MAX_RANGE);
         speed = Mth.clamp(newSpeed, 0, 100);
-        aimUp = newAimUp;
+        aim = Mth.clamp(newAim, AIM_UP, AIM_ALL);
+        thickness = Mth.clamp(newThickness, 1, MAX_THICKNESS);
         sync();
     }
 
@@ -81,7 +88,8 @@ public class LaserProjectorBlockEntity extends BlockEntity implements RedstoneCo
         tag.putInt("Beams", beams);
         tag.putInt("Range", range);
         tag.putInt("Speed", speed);
-        tag.putBoolean("AimUp", aimUp);
+        tag.putInt("Aim", aim);
+        tag.putInt("Thickness", thickness);
         tag.putBoolean("Running", running);
         tag.putBoolean("Powered", powered);
     }
@@ -94,7 +102,10 @@ public class LaserProjectorBlockEntity extends BlockEntity implements RedstoneCo
         beams = tag.contains("Beams") ? Mth.clamp(tag.getInt("Beams"), 1, MAX_BEAMS) : 7;
         range = tag.contains("Range") ? Mth.clamp(tag.getInt("Range"), MIN_RANGE, MAX_RANGE) : 24;
         speed = tag.contains("Speed") ? Mth.clamp(tag.getInt("Speed"), 0, 100) : 35;
-        aimUp = !tag.contains("AimUp") || tag.getBoolean("AimUp");
+        // Worlds from 1.1.x stored only "up or forward".
+        aim = tag.contains("Aim") ? Mth.clamp(tag.getInt("Aim"), AIM_UP, AIM_ALL)
+                : tag.contains("AimUp") && !tag.getBoolean("AimUp") ? AIM_FRONT : AIM_UP;
+        thickness = tag.contains("Thickness") ? Mth.clamp(tag.getInt("Thickness"), 1, MAX_THICKNESS) : 3;
         running = tag.getBoolean("Running");
         powered = tag.getBoolean("Powered");
     }
