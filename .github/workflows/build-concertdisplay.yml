@@ -3,7 +3,6 @@ on:
   workflow_dispatch:
   push:
     branches: [concertdisplay-forge-1.16.5]
-    paths: ['forge-1.16.5/**', '.github/workflows/build-concertdisplay.yml']
 jobs:
   build:
     runs-on: ubuntu-latest
