@@ -16,7 +16,7 @@ public class DisplayScreen extends Screen {
     public DisplayScreen(BlockPos pos, String currentText) { super(new StringTextComponent("Настройка LED-дисплея")); this.pos = pos; this.currentText = currentText; }
     @Override protected void init() {
         textField = new TextFieldWidget(font, width / 2 - 120, height / 2 - 12, 240, 20, new StringTextComponent("Текст дисплея"));
-        textField.setMaxStringLength(64); textField.setText(currentText); children.add(textField); setFocusedDefault(textField);
+        textField.setMaxStringLength(64); textField.setText(currentText); children.add(textField); setFocused(textField);
         addButton(new Button(width / 2 - 60, height / 2 + 20, 120, 20, new StringTextComponent("Сохранить"), b -> save()));
     }
     private void save() { DisplayNetwork.CHANNEL.sendToServer(new SetDisplayTextPacket(pos, textField.getText())); minecraft.displayGuiScreen(null); }
