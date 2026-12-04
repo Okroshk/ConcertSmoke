@@ -1,0 +1,17 @@
+{
+  "block.concertsmoke.smoke_machine": "Дымовая машина",
+  "gui.concertsmoke.mode.floor_fog": "Туман",
+  "gui.concertsmoke.mode.cannon": "Пушка",
+  "gui.concertsmoke.mode.cloud": "Облака",
+  "gui.concertsmoke.density": "Густота: %s%%",
+  "gui.concertsmoke.duration": "Длительность: %s с",
+  "gui.concertsmoke.duration.endless": "Длительность: бесконечно",
+  "gui.concertsmoke.red": "Красный: %s",
+  "gui.concertsmoke.green": "Зелёный: %s",
+  "gui.concertsmoke.blue": "Синий: %s",
+  "gui.concertsmoke.start": "Запустить",
+  "gui.concertsmoke.stop": "Остановить",
+  "gui.concertsmoke.on": "Работает",
+  "gui.concertsmoke.on_timed": "Работает: %s с",
+  "gui.concertsmoke.off": "Выключена"
+}

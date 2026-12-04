@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        run: |
+          set -o pipefail
+          ./gradlew build --no-daemon --stacktrace 2>&1 | tee build.log
+      - name: Test on a NeoForge server
+        run: |
+          set -o pipefail
+          bash ci/server_test.sh 2>&1 | tee test.log
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v1.0.0 --yes --cleanup-tag || true
+          gh release create v1.0.0 build/libs/ConcertSmoke-1.0.0.jar --target "$GITHUB_SHA" \
+            --title "ConcertSmoke 1.0.0" --notes "Minecraft 1.21.4, NeoForge 21.4.x. Put the jar into .minecraft/mods."
+      - name: Publish logs
+        if: always()
+        run: |
+          mkdir -p /tmp/logs
+          for f in build.log test.log server.log; do [ -f "$f" ] && cp "$f" /tmp/logs/; done
+          echo "commit=$GITHUB_SHA status=${{ job.status }}" > /tmp/logs/status.txt
+          cd /tmp/logs
+          git init -q -b ci-log
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm logs
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ci-log

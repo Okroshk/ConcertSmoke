@@ -1,0 +1,17 @@
+{
+  "block.concertsmoke.smoke_machine": "Smoke Machine",
+  "gui.concertsmoke.mode.floor_fog": "Floor fog",
+  "gui.concertsmoke.mode.cannon": "Cannon",
+  "gui.concertsmoke.mode.cloud": "Clouds",
+  "gui.concertsmoke.density": "Density: %s%%",
+  "gui.concertsmoke.duration": "Duration: %s s",
+  "gui.concertsmoke.duration.endless": "Duration: endless",
+  "gui.concertsmoke.red": "Red: %s",
+  "gui.concertsmoke.green": "Green: %s",
+  "gui.concertsmoke.blue": "Blue: %s",
+  "gui.concertsmoke.start": "Start",
+  "gui.concertsmoke.stop": "Stop",
+  "gui.concertsmoke.on": "Running",
+  "gui.concertsmoke.on_timed": "Running: %s s",
+  "gui.concertsmoke.off": "Stopped"
+}
