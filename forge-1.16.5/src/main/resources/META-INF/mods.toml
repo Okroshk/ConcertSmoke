@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+[[mods]]
+modId="concertdisplay"
+version="1.0.0"
+displayName="ConcertDisplay"
+description='''Editable concert LED display for Minecraft 1.16.5 Forge.'''
