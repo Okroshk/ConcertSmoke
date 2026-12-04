@@ -24,8 +24,6 @@ public class SmokeMachineBlockEntity extends BlockEntity implements RedstoneCont
     private int remaining = 0; // ticks
     private boolean running = false;
     private boolean powered = false;
-    /** Client-side animation clock, not saved. */
-    public int emitterAge = 0;
 
     public SmokeMachineBlockEntity(BlockPos pos, BlockState state) {
         super(ConcertSmoke.SMOKE_MACHINE_ENTITY.get(), pos, state);

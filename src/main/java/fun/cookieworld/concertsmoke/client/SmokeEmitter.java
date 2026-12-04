@@ -44,13 +44,11 @@ public final class SmokeEmitter {
 
     static void tick(SmokeMachineBlockEntity machine) {
         if (!machine.running()) {
-            machine.emitterAge = 0;
             return;
         }
         if (!(machine.getLevel() instanceof ClientLevel level) || sprites == null) {
             return;
         }
-        int age = machine.emitterAge++;
         Minecraft minecraft = Minecraft.getInstance();
         BlockPos pos = machine.getBlockPos();
         if (minecraft.gameRenderer.getMainCamera().getPosition().distanceToSqr(pos.getCenter()) > MAX_DISTANCE_SQR) {
@@ -70,8 +68,8 @@ public final class SmokeEmitter {
         SmokeMode mode = machine.mode();
         double rate = switch (mode) {
             case FLOOR_FOG -> 4.0;
-            // Cannon fires in bursts: 0.75 s of smoke, 1.25 s pause.
-            case CANNON -> age % 40 < 15 ? 10.0 : 0.0;
+            // Bursts follow the world clock, so all cannons fire at the same moment.
+            case CANNON -> level.getGameTime() % 40 < 15 ? 10.0 : 0.0;
             case CLOUD -> 1.5;
         };
         double expected = rate * amount;
