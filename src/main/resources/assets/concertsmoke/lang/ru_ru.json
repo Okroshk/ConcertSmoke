@@ -21,6 +21,12 @@
   "gui.concertsmoke.laser.beams": "Лучей: %s",
   "gui.concertsmoke.laser.range": "Дальность: %s",
   "gui.concertsmoke.laser.speed": "Скорость: %s",
-  "gui.concertsmoke.laser.aim.up": "Направление: вверх",
-  "gui.concertsmoke.laser.aim.front": "Направление: вперёд"
+  "gui.concertsmoke.laser.aim.0": "Направление: вверх",
+  "gui.concertsmoke.laser.aim.1": "Направление: вперёд",
+  "gui.concertsmoke.laser.aim.2": "Направление: назад",
+  "gui.concertsmoke.laser.aim.3": "Направление: влево",
+  "gui.concertsmoke.laser.aim.4": "Направление: вправо",
+  "gui.concertsmoke.laser.aim.5": "Направление: вниз",
+  "gui.concertsmoke.laser.aim.6": "Направление: все стороны",
+  "gui.concertsmoke.laser.thickness": "Толщина: %s"
 }

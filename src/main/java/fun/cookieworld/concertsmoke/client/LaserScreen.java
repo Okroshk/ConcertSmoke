@@ -18,7 +18,8 @@ public class LaserScreen extends MachineScreen<LaserContainer> {
     private int beams = 7;
     private int range = 24;
     private int speed = 35;
-    private boolean aimUp = true;
+    private int aim = 0;
+    private int thickness = 3;
     private boolean loaded = false;
 
     public LaserScreen(LaserContainer menu, PlayerInventory inventory, ITextComponent title) {
@@ -36,7 +37,8 @@ public class LaserScreen extends MachineScreen<LaserContainer> {
             beams = laser.beams();
             range = laser.range();
             speed = laser.speed();
-            aimUp = laser.aimUp();
+            aim = laser.aim();
+            thickness = laser.thickness();
             loaded = true;
         }
         for (LaserMode value : LaserMode.values()) {
@@ -48,23 +50,25 @@ public class LaserScreen extends MachineScreen<LaserContainer> {
             }));
         }
         updateModeButtons();
-        addSlider(44, 1, LaserTile.MAX_BEAMS, beams, v -> beams = v,
+        addSlider(42, 1, LaserTile.MAX_BEAMS, beams, v -> beams = v,
                 v -> new TranslationTextComponent("gui.concertsmoke.laser.beams", v));
-        addSlider(68, LaserTile.MIN_RANGE, LaserTile.MAX_RANGE, range, v -> range = v,
+        addSlider(64, LaserTile.MIN_RANGE, LaserTile.MAX_RANGE, range, v -> range = v,
                 v -> new TranslationTextComponent("gui.concertsmoke.laser.range", v));
-        addSlider(92, 0, 100, speed, v -> speed = v,
+        addSlider(86, 0, 100, speed, v -> speed = v,
                 v -> new TranslationTextComponent("gui.concertsmoke.laser.speed", v));
-        addButton(new Button(leftPos + 10, topPos + 116, 200, 20, aimLabel(), button -> {
-            aimUp = !aimUp;
+        addSlider(108, 1, LaserTile.MAX_THICKNESS, thickness, v -> thickness = v,
+                v -> new TranslationTextComponent("gui.concertsmoke.laser.thickness", v));
+        addButton(new Button(leftPos + 10, topPos + 130, 200, 20, aimLabel(), button -> {
+            aim = (aim + 1) % (LaserTile.AIM_ALL + 1);
             dirty = true;
             button.setMessage(aimLabel());
         }));
-        addPresets(146, preset -> color = preset);
+        addPresets(154, preset -> color = preset);
         addStartStop();
     }
 
     private ITextComponent aimLabel() {
-        return new TranslationTextComponent(aimUp ? "gui.concertsmoke.laser.aim.up" : "gui.concertsmoke.laser.aim.front");
+        return new TranslationTextComponent("gui.concertsmoke.laser.aim." + aim);
     }
 
     private void updateModeButtons() {
@@ -76,7 +80,7 @@ public class LaserScreen extends MachineScreen<LaserContainer> {
     @Override
     protected void send(int action) {
         ConcertSmoke.CHANNEL.sendToServer(
-                new LaserSettings(menu.pos(), mode.ordinal(), color, beams, range, speed, aimUp, action));
+                new LaserSettings(menu.pos(), mode.ordinal(), color, beams, range, speed, aim, thickness, action));
         dirty = false;
     }
 
@@ -87,6 +91,6 @@ public class LaserScreen extends MachineScreen<LaserContainer> {
 
     @Override
     protected int previewY() {
-        return 172;
+        return 177;
     }
 }

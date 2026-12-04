@@ -10,16 +10,17 @@ import net.minecraftforge.fml.network.NetworkEvent;
 public class LaserSettings {
     private final BlockPos pos;
     private final int mode, color, beams, range, speed, action;
-    private final boolean aimUp;
+    private final int aim, thickness;
 
-    public LaserSettings(BlockPos pos, int mode, int color, int beams, int range, int speed, boolean aimUp, int action) {
+    public LaserSettings(BlockPos pos, int mode, int color, int beams, int range, int speed, int aim, int thickness, int action) {
         this.pos = pos;
         this.mode = mode;
         this.color = color;
         this.beams = beams;
         this.range = range;
         this.speed = speed;
-        this.aimUp = aimUp;
+        this.aim = aim;
+        this.thickness = thickness;
         this.action = action;
     }
 
@@ -30,13 +31,14 @@ public class LaserSettings {
         buf.writeVarInt(m.beams);
         buf.writeVarInt(m.range);
         buf.writeVarInt(m.speed);
-        buf.writeBoolean(m.aimUp);
+        buf.writeVarInt(m.aim);
+        buf.writeVarInt(m.thickness);
         buf.writeVarInt(m.action);
     }
 
     static LaserSettings decode(PacketBuffer buf) {
         return new LaserSettings(buf.readBlockPos(), buf.readVarInt(), buf.readInt(), buf.readVarInt(),
-                buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), buf.readVarInt());
+                buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt());
     }
 
     static void handle(LaserSettings m, Supplier<NetworkEvent.Context> context) {
@@ -52,7 +54,7 @@ public class LaserSettings {
             TileEntity tile = player.level.getBlockEntity(m.pos);
             if (tile instanceof LaserTile) {
                 LaserTile laser = (LaserTile) tile;
-                laser.apply(LaserMode.byId(m.mode), m.color, m.beams, m.range, m.speed, m.aimUp);
+                laser.apply(LaserMode.byId(m.mode), m.color, m.beams, m.range, m.speed, m.aim, m.thickness);
                 if (m.action != SmokeSettings.KEEP) {
                     laser.setRunning(m.action == SmokeSettings.START);
                 }

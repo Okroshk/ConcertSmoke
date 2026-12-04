@@ -21,6 +21,12 @@
   "gui.concertsmoke.laser.beams": "Beams: %s",
   "gui.concertsmoke.laser.range": "Range: %s",
   "gui.concertsmoke.laser.speed": "Speed: %s",
-  "gui.concertsmoke.laser.aim.up": "Aim: up",
-  "gui.concertsmoke.laser.aim.front": "Aim: forward"
+  "gui.concertsmoke.laser.aim.0": "Aim: up",
+  "gui.concertsmoke.laser.aim.1": "Aim: forward",
+  "gui.concertsmoke.laser.aim.2": "Aim: back",
+  "gui.concertsmoke.laser.aim.3": "Aim: left",
+  "gui.concertsmoke.laser.aim.4": "Aim: right",
+  "gui.concertsmoke.laser.aim.5": "Aim: down",
+  "gui.concertsmoke.laser.aim.6": "Aim: all sides",
+  "gui.concertsmoke.laser.thickness": "Thickness: %s"
 }

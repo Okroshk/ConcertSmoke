@@ -33,9 +33,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete forge-1.16.5-v1.1.1 --yes --cleanup-tag || true
-          gh release create forge-1.16.5-v1.1.1 build/libs/ConcertSmoke-forge-1.16.5-1.1.1.jar --target "$GITHUB_SHA" \
-            --latest=false --title "ConcertSmoke 1.1.1 (Forge 1.16.5)" --notes "Minecraft 1.16.5, Forge 36.2.x. Put the jar into .minecraft/mods."
+          gh release delete forge-1.16.5-v1.2.0 --yes --cleanup-tag || true
+          gh release create forge-1.16.5-v1.2.0 build/libs/ConcertSmoke-forge-1.16.5-1.2.0.jar --target "$GITHUB_SHA" \
+            --latest=false --title "ConcertSmoke 1.2.0 (Forge 1.16.5)" --notes "Minecraft 1.16.5, Forge 36.2.x. Put the jar into .minecraft/mods."
       - name: Publish logs
         if: always()
         run: |

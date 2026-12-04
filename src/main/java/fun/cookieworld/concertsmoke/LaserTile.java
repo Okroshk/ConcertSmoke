@@ -14,6 +14,10 @@ public class LaserTile extends MachineTile implements ITickableTileEntity {
     public static final int MAX_BEAMS = 16;
     public static final int MIN_RANGE = 4;
     public static final int MAX_RANGE = 48;
+    public static final int AIM_UP = 0;
+    public static final int AIM_FRONT = 1;
+    public static final int AIM_ALL = 6;
+    public static final int MAX_THICKNESS = 10;
     public static Consumer<LaserTile> clientTicker = tile -> {};
 
     private LaserMode mode = LaserMode.FAN;
@@ -21,7 +25,8 @@ public class LaserTile extends MachineTile implements ITickableTileEntity {
     private int beams = 7;
     private int range = 24;
     private int speed = 35;
-    private boolean aimUp = true;
+    private int aim = AIM_UP;
+    private int thickness = 3;
     public final float[] beamLengths = new float[MAX_BEAMS];
 
     public LaserTile() {
@@ -34,15 +39,17 @@ public class LaserTile extends MachineTile implements ITickableTileEntity {
     public int beams() { return beams; }
     public int range() { return range; }
     public int speed() { return speed; }
-    public boolean aimUp() { return aimUp; }
+    public int aim() { return aim; }
+    public int thickness() { return thickness; }
 
-    public void apply(LaserMode newMode, int newColor, int newBeams, int newRange, int newSpeed, boolean newAimUp) {
+    public void apply(LaserMode newMode, int newColor, int newBeams, int newRange, int newSpeed, int newAim, int newThickness) {
         mode = newMode;
         color = newColor & 0xFFFFFF;
         beams = MathHelper.clamp(newBeams, 1, MAX_BEAMS);
         range = MathHelper.clamp(newRange, MIN_RANGE, MAX_RANGE);
         speed = MathHelper.clamp(newSpeed, 0, 100);
-        aimUp = newAimUp;
+        aim = MathHelper.clamp(newAim, AIM_UP, AIM_ALL);
+        thickness = MathHelper.clamp(newThickness, 1, MAX_THICKNESS);
         sync();
     }
 
@@ -72,7 +79,8 @@ public class LaserTile extends MachineTile implements ITickableTileEntity {
         tag.putInt("Beams", beams);
         tag.putInt("Range", range);
         tag.putInt("Speed", speed);
-        tag.putBoolean("AimUp", aimUp);
+        tag.putInt("Aim", aim);
+        tag.putInt("Thickness", thickness);
         return tag;
     }
 
@@ -84,6 +92,9 @@ public class LaserTile extends MachineTile implements ITickableTileEntity {
         beams = tag.contains("Beams") ? MathHelper.clamp(tag.getInt("Beams"), 1, MAX_BEAMS) : 7;
         range = tag.contains("Range") ? MathHelper.clamp(tag.getInt("Range"), MIN_RANGE, MAX_RANGE) : 24;
         speed = tag.contains("Speed") ? MathHelper.clamp(tag.getInt("Speed"), 0, 100) : 35;
-        aimUp = !tag.contains("AimUp") || tag.getBoolean("AimUp");
+        // Worlds from 1.1.x stored only "up or forward".
+        aim = tag.contains("Aim") ? MathHelper.clamp(tag.getInt("Aim"), AIM_UP, AIM_ALL)
+                : tag.contains("AimUp") && !tag.getBoolean("AimUp") ? AIM_FRONT : AIM_UP;
+        thickness = tag.contains("Thickness") ? MathHelper.clamp(tag.getInt("Thickness"), 1, MAX_THICKNESS) : 3;
     }
 }

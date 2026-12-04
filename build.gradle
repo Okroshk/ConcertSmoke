@@ -10,7 +10,7 @@ buildscript {
 apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'java'
 
-version = '1.1.1'
+version = '1.2.0'
 group = 'fun.cookieworld.concertsmoke'
 archivesBaseName = 'ConcertSmoke-forge-1.16.5'
 java.toolchain.languageVersion = JavaLanguageVersion.of(8)

@@ -6,7 +6,7 @@ ROOT=$PWD
 mkdir -p server/mods && cd server
 curl -fsSL -o installer.jar "https://maven.minecraftforge.net/net/minecraftforge/forge/$FORGE/forge-$FORGE-installer.jar"
 java -jar installer.jar --installServer > installer.log 2>&1
-cp "$ROOT/build/libs/ConcertSmoke-forge-1.16.5-1.1.1.jar" mods/
+cp "$ROOT/build/libs/ConcertSmoke-forge-1.16.5-1.2.0.jar" mods/
 echo "eula=true" > eula.txt
 printf 'online-mode=false\nlevel-type=flat\n' > server.properties
 : > commands

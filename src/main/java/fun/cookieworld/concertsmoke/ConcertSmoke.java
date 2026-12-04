@@ -26,7 +26,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 @Mod(ConcertSmoke.MOD_ID)
 public class ConcertSmoke {
     public static final String MOD_ID = "concertsmoke";
-    private static final String PROTOCOL = "1";
+    private static final String PROTOCOL = "2";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(MOD_ID, "main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
