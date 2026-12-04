@@ -10,7 +10,7 @@ public class SetDisplayTextPacket {
     private final BlockPos pos;
     private final String text;
     public SetDisplayTextPacket(BlockPos pos, String text) { this.pos = pos; this.text = text; }
-    public static void encode(SetDisplayTextPacket msg, PacketBuffer buf) { buf.writeBlockPos(msg.pos); buf.writeString(msg.text, 64); }
+    public static void encode(SetDisplayTextPacket msg, PacketBuffer buf) { buf.writeBlockPos(msg.pos); buf.writeString(msg.text); }
     public static SetDisplayTextPacket decode(PacketBuffer buf) { return new SetDisplayTextPacket(buf.readBlockPos(), buf.readString(64)); }
     public static void handle(SetDisplayTextPacket msg, Supplier<NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> {
