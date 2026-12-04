@@ -31,9 +31,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.0.0 --yes --cleanup-tag || true
-          gh release create v1.0.0 build/libs/ConcertSmoke-1.0.0.jar --target "$GITHUB_SHA" \
-            --title "ConcertSmoke 1.0.0" --notes "Minecraft 1.21.4, NeoForge 21.4.x. Put the jar into .minecraft/mods."
+          gh release delete v1.1.0 --yes --cleanup-tag || true
+          gh release create v1.1.0 build/libs/ConcertSmoke-1.1.0.jar --target "$GITHUB_SHA" \
+            --title "ConcertSmoke 1.1.0" --notes "Minecraft 1.21.4, NeoForge 21.4.x. Put the jar into .minecraft/mods."
       - name: Publish logs
         if: always()
         run: |

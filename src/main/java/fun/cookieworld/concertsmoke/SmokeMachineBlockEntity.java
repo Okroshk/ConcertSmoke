@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class SmokeMachineBlockEntity extends BlockEntity {
+public class SmokeMachineBlockEntity extends BlockEntity implements RedstoneControlled {
     public static final int MAX_DURATION_SECONDS = 600;
     /** Replaced by the client entry point; does nothing on a dedicated server. */
     public static Consumer<SmokeMachineBlockEntity> clientTicker = machine -> {};
@@ -23,6 +23,7 @@ public class SmokeMachineBlockEntity extends BlockEntity {
     private int duration = 0; // seconds, 0 = until stopped
     private int remaining = 0; // ticks
     private boolean running = false;
+    private boolean powered = false;
     /** Client-side animation clock, not saved. */
     public int emitterAge = 0;
 
@@ -55,6 +56,14 @@ public class SmokeMachineBlockEntity extends BlockEntity {
         sync();
     }
 
+    @Override
+    public void updatePower(boolean value) {
+        if (value != powered) {
+            powered = value;
+            setRunning(value);
+        }
+    }
+
     public void serverTick() {
         if (running && duration > 0) {
             if (--remaining <= 0) {
@@ -81,6 +90,7 @@ public class SmokeMachineBlockEntity extends BlockEntity {
         tag.putInt("Duration", duration);
         tag.putInt("Remaining", remaining);
         tag.putBoolean("Running", running);
+        tag.putBoolean("Powered", powered);
     }
 
     @Override
@@ -92,6 +102,7 @@ public class SmokeMachineBlockEntity extends BlockEntity {
         duration = Mth.clamp(tag.getInt("Duration"), 0, MAX_DURATION_SECONDS);
         remaining = Math.max(0, tag.getInt("Remaining"));
         running = tag.getBoolean("Running");
+        powered = tag.getBoolean("Powered");
     }
 
     @Override

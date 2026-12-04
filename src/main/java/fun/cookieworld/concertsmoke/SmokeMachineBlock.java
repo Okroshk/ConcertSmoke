@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class SmokeMachineBlock extends Block implements EntityBlock {
@@ -33,6 +34,23 @@ public class SmokeMachineBlock extends Block implements EntityBlock {
                     Component.translatable("block.concertsmoke.smoke_machine")), pos);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
+                                   Orientation orientation, boolean movedByPiston) {
+        updatePower(level, pos);
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        updatePower(level, pos);
+    }
+
+    static void updatePower(Level level, BlockPos pos) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof RedstoneControlled target) {
+            target.updatePower(level.hasNeighborSignal(pos));
+        }
     }
 
     @Override

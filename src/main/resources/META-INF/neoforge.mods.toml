@@ -4,10 +4,10 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="concertsmoke"
-version="1.0.0"
+version="1.1.0"
 displayName="ConcertSmoke"
 description='''
-Concert smoke machines: floor fog, smoke cannons and stage clouds.
+Concert smoke machines: floor fog, smoke cannons and stage clouds and laser projectors.
 '''
 
 [[dependencies.concertsmoke]]

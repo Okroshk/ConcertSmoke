@@ -13,5 +13,14 @@
   "gui.concertsmoke.stop": "Остановить",
   "gui.concertsmoke.on": "Работает",
   "gui.concertsmoke.on_timed": "Работает: %s с",
-  "gui.concertsmoke.off": "Выключена"
+  "gui.concertsmoke.off": "Выключена",
+  "block.concertsmoke.laser_projector": "Лазерный проектор",
+  "gui.concertsmoke.laser.mode.fan": "Веер",
+  "gui.concertsmoke.laser.mode.cone": "Конус",
+  "gui.concertsmoke.laser.mode.show": "Шоу",
+  "gui.concertsmoke.laser.beams": "Лучей: %s",
+  "gui.concertsmoke.laser.range": "Дальность: %s",
+  "gui.concertsmoke.laser.speed": "Скорость: %s",
+  "gui.concertsmoke.laser.aim.up": "Направление: вверх",
+  "gui.concertsmoke.laser.aim.front": "Направление: вперёд"
 }

@@ -13,5 +13,14 @@
   "gui.concertsmoke.stop": "Stop",
   "gui.concertsmoke.on": "Running",
   "gui.concertsmoke.on_timed": "Running: %s s",
-  "gui.concertsmoke.off": "Stopped"
+  "gui.concertsmoke.off": "Stopped",
+  "block.concertsmoke.laser_projector": "Laser Projector",
+  "gui.concertsmoke.laser.mode.fan": "Fan",
+  "gui.concertsmoke.laser.mode.cone": "Cone",
+  "gui.concertsmoke.laser.mode.show": "Show",
+  "gui.concertsmoke.laser.beams": "Beams: %s",
+  "gui.concertsmoke.laser.range": "Range: %s",
+  "gui.concertsmoke.laser.speed": "Speed: %s",
+  "gui.concertsmoke.laser.aim.up": "Aim: up",
+  "gui.concertsmoke.laser.aim.front": "Aim: forward"
 }

@@ -15,6 +15,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -50,6 +51,21 @@ public class ConcertSmoke {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SMOKE_PUFF =
             PARTICLES.register("smoke_puff", () -> new SimpleParticleType(false));
 
+    public static final DeferredBlock<LaserProjectorBlock> LASER_PROJECTOR = BLOCKS.registerBlock(
+            "laser_projector", LaserProjectorBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(2.0F)
+                    .requiresCorrectToolForDrops().sound(SoundType.METAL));
+
+    public static final DeferredItem<BlockItem> LASER_PROJECTOR_ITEM = ITEMS.registerSimpleBlockItem(LASER_PROJECTOR);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LaserProjectorBlockEntity>> LASER_PROJECTOR_ENTITY =
+            BLOCK_ENTITIES.register("laser_projector",
+                    () -> new BlockEntityType<>(LaserProjectorBlockEntity::new, LASER_PROJECTOR.get()));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<LaserMenu>> LASER_PROJECTOR_MENU =
+            MENUS.register("laser_projector",
+                    () -> IMenuTypeExtension.create((id, inventory, buf) -> new LaserMenu(id, inventory, buf.readBlockPos())));
+
     public ConcertSmoke(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
@@ -63,10 +79,13 @@ public class ConcertSmoke {
     private void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(SMOKE_MACHINE_ITEM.get());
+            event.accept(LASER_PROJECTOR_ITEM.get());
         }
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(SettingsPayload.TYPE, SettingsPayload.STREAM_CODEC, SettingsPayload::handle);
+        PayloadRegistrar registrar = event.registrar("2");
+        registrar.playToServer(SettingsPayload.TYPE, SettingsPayload.STREAM_CODEC, SettingsPayload::handle);
+        registrar.playToServer(LaserSettingsPayload.TYPE, LaserSettingsPayload.STREAM_CODEC, LaserSettingsPayload::handle);
     }
 }

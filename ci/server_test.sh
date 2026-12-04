@@ -6,7 +6,7 @@ ROOT=$PWD
 mkdir -p server/mods && cd server
 curl -fsSL -o installer.jar "https://maven.neoforged.net/releases/net/neoforged/neoforge/$NEO/neoforge-$NEO-installer.jar"
 java -jar installer.jar --installServer > installer.log 2>&1
-cp "$ROOT/build/libs/ConcertSmoke-1.0.0.jar" mods/
+cp "$ROOT/build/libs/ConcertSmoke-1.1.0.jar" mods/
 echo "eula=true" > eula.txt
 printf 'online-mode=false\nlevel-type=minecraft\\:flat\npause-when-empty-seconds=-1\n' > server.properties
 : > commands
@@ -19,9 +19,24 @@ run "setblock 0 100 0 concertsmoke:smoke_machine"
 run "data merge block 0 100 0 {Running:1b,Duration:3,Remaining:60,Mode:1}" 10
 run "data get block 0 100 0"
 run "loot spawn 0 102 0 mine 0 100 0 minecraft:iron_pickaxe"
+run "data merge block 0 100 0 {Duration:0}"
+run "setblock 1 100 0 minecraft:redstone_block"
+run "data get block 0 100 0"
+run "setblock 1 100 0 minecraft:air"
+run "data get block 0 100 0"
+run "setblock 5 100 0 concertsmoke:laser_projector[facing=east]"
+run "setblock 6 100 0 minecraft:redstone_block"
+run "data get block 5 100 0"
+run "setblock 6 100 0 minecraft:air"
+run "data get block 5 100 0"
+run "loot spawn 5 102 0 mine 5 100 0 minecraft:iron_pickaxe"
 run "stop" 20
 wait_for 'concertsmoke:smoke_machine'
-grep -E 'has the following block data.*Running: 0b' "$ROOT/server.log" || { echo "timer did not stop the machine"; exit 1; }
+STATES=$(grep 'has the following block data' "$ROOT/server.log" | grep -oE 'Running: [01]b' | grep -oE '[01]b' | tr '\n' ' ')
+echo "running states: $STATES"
+# timer stop, smoke redstone on/off, laser redstone on/off
+[ "$STATES" = "0b 1b 0b 1b 0b " ] || { echo "unexpected states"; exit 1; }
+grep -E 'Dropped 1 \[Laser Projector\]' "$ROOT/server.log"
 grep -E 'Dropped 1 ' "$ROOT/server.log" || { echo "block did not drop itself"; exit 1; }
 if grep -iE '(error|exception).*concertsmoke|concertsmoke.*(error|exception)|Parsing error|Couldn.t parse' "$ROOT/server.log"; then exit 1; fi
 echo "SERVER TEST PASSED"

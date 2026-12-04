@@ -1,1 +1,6 @@
-{"values":["concertsmoke:smoke_machine"]}
+{
+  "values": [
+    "concertsmoke:smoke_machine",
+    "concertsmoke:laser_projector"
+  ]
+}
