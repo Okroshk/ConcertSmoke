@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/orientable","textures":{"front":"concertdisplay:block/led_front","side":"concertdisplay:block/led_side","top":"concertdisplay:block/led_side"}}

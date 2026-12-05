@@ -10,9 +10,9 @@ buildscript {
 apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'java'
 
-version = '1.2.0'
-group = 'fun.cookieworld.concertsmoke'
-archivesBaseName = 'ConcertSmoke-forge-1.16.5'
+version = '0.1.0'
+group = 'fun.cookieworld.concertdisplay'
+archivesBaseName = 'ConcertDisplay'
 java.toolchain.languageVersion = JavaLanguageVersion.of(8)
 
 minecraft {
@@ -20,12 +20,13 @@ minecraft {
 }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.16.5-36.2.34'
+    minecraft 'net.minecraftforge:forge:1.16.5-36.2.39'
 }
 
 jar {
+    archiveFileName = 'ConcertDisplay.jar'
     manifest {
-        attributes(['Specification-Title': 'concertsmoke', 'Implementation-Version': project.version])
+        attributes(['Specification-Title': 'concertdisplay', 'Implementation-Version': project.version])
     }
 }
 jar.finalizedBy('reobfJar')

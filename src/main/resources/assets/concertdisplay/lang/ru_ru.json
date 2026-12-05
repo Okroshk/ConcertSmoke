@@ -1,0 +1,18 @@
+{
+  "block.concertdisplay.led_screen": "Концертный LED-экран",
+  "gui.concertdisplay.text": "Текст",
+  "gui.concertdisplay.hex": "Свой цвет",
+  "gui.concertdisplay.text_hint": "Текст (%s/%s), знак | — новая строка",
+  "gui.concertdisplay.color": "Цвет",
+  "gui.concertdisplay.size": "Размер %s",
+  "gui.concertdisplay.brightness": "Яркость %s",
+  "gui.concertdisplay.font.zhirnost": "Жирность",
+  "gui.concertdisplay.font.spectral": "Spectral",
+  "gui.concertdisplay.start": "Запустить",
+  "gui.concertdisplay.stop": "Остановить",
+  "gui.concertdisplay.save": "Сохранить",
+  "gui.concertdisplay.clear": "Очистить экран",
+  "gui.concertdisplay.on": "Включён",
+  "gui.concertdisplay.off": "Выключен",
+  "gui.concertdisplay.sent": "Отправлено"
+}

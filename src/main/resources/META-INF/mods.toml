@@ -3,21 +3,21 @@ loaderVersion="[36,)"
 license="All Rights Reserved"
 
 [[mods]]
-modId="concertsmoke"
-version="1.2.0"
-displayName="ConcertSmoke"
+modId="concertdisplay"
+version="0.1.0"
+displayName="ConcertDisplay"
 description='''
-Concert smoke machines and laser projectors.
+Concert LED screens with your own text.
 '''
 
-[[dependencies.concertsmoke]]
+[[dependencies.concertdisplay]]
 modId="forge"
 mandatory=true
-versionRange="[36,)"
+versionRange="[36.2,)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.concertsmoke]]
+[[dependencies.concertdisplay]]
 modId="minecraft"
 mandatory=true
 versionRange="[1.16.5]"

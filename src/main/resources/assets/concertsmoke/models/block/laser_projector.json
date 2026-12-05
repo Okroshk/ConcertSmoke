@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "concertsmoke:block/laser_projector_front",
-    "side": "concertsmoke:block/laser_projector_side",
-    "top": "concertsmoke:block/laser_projector_top"
-  }
-}

@@ -1,0 +1,18 @@
+{
+  "block.concertdisplay.led_screen": "Concert LED Screen",
+  "gui.concertdisplay.text": "Text",
+  "gui.concertdisplay.hex": "Custom color",
+  "gui.concertdisplay.text_hint": "Text (%s/%s), | starts a new line",
+  "gui.concertdisplay.color": "Color",
+  "gui.concertdisplay.size": "Size %s",
+  "gui.concertdisplay.brightness": "Glow %s",
+  "gui.concertdisplay.font.zhirnost": "Zhirnost",
+  "gui.concertdisplay.font.spectral": "Spectral",
+  "gui.concertdisplay.start": "Start",
+  "gui.concertdisplay.stop": "Stop",
+  "gui.concertdisplay.save": "Save",
+  "gui.concertdisplay.clear": "Clear screen",
+  "gui.concertdisplay.on": "On",
+  "gui.concertdisplay.off": "Off",
+  "gui.concertdisplay.sent": "Sent"
+}

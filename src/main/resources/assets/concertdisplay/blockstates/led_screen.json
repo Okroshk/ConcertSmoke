@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"concertdisplay:block/led_screen"},"facing=east":{"model":"concertdisplay:block/led_screen","y":90},"facing=south":{"model":"concertdisplay:block/led_screen","y":180},"facing=west":{"model":"concertdisplay:block/led_screen","y":270}}}

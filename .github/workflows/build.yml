@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [forge-1.16.5]
+    branches: [concertdisplay]
   workflow_dispatch:
 
 permissions:
@@ -33,9 +33,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete forge-1.16.5-v1.2.0 --yes --cleanup-tag || true
-          gh release create forge-1.16.5-v1.2.0 build/libs/ConcertSmoke-forge-1.16.5-1.2.0.jar --target "$GITHUB_SHA" \
-            --latest=false --title "ConcertSmoke 1.2.0 (Forge 1.16.5)" --notes "Minecraft 1.16.5, Forge 36.2.x. Put the jar into .minecraft/mods."
+          gh release delete concertdisplay-v0.1.0 --yes --cleanup-tag || true
+          gh release create concertdisplay-v0.1.0 build/libs/ConcertDisplay.jar --target "$GITHUB_SHA" \
+            --latest=false --title "ConcertDisplay 0.1.0 (Forge 1.16.5)" --notes "Minecraft 1.16.5, Forge 36.2.39. Put the jar into .minecraft/mods."
       - name: Publish logs
         if: always()
         run: |
@@ -43,7 +43,7 @@ jobs:
           for f in build.log test.log server.log; do [ -f "$f" ] && cp "$f" /tmp/logs/; done
           echo "commit=$GITHUB_SHA status=${{ job.status }}" > /tmp/logs/status.txt
           cd /tmp/logs
-          git init -q -b ci-log-forge
+          git init -q -b ci-log-display
           git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm logs
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ci-log-forge
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ci-log-display
