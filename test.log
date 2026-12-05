@@ -1,0 +1,3 @@
+[06:34:56] [Server thread/INFO] [minecraft/DedicatedServer]: 0, 100, 0 has the following block data: {Brightness: 100, Rainbow: 0b, Size: 100, Color: 65280, x: 0, Running: 1b, y: 100, z: 0, Text: "ПРИВЕТ MISKIDHH", id: "concertdisplay:led_screen", Font: 1}
+[06:34:58] [Server thread/INFO] [minecraft/DedicatedServer]: Dropped 1 [Concert LED Screen] from loot table concertdisplay:blocks/led_screen
+SERVER TEST PASSED
